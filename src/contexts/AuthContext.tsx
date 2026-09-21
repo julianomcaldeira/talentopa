@@ -101,7 +101,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (!empUsr?.empresa_user_id && resolvedRole === "empresa" && isEmpresaDono) {
         setEmpresaUserId(userId);
       } else if (!empUsr?.empresa_user_id && resolvedRole === "empresa" && !isEmpresaDono) {
-        // ex-RMO com role órfã e sem vínculo/dono — não é empresa, força consultor ou null
+        // usuário "equipe" ainda sem vínculo (aguardando ser adicionado pela empresa)
+        // ou ex-RMO desvinculado: não vira empresa dona, mas a role NÃO é removida.
         const roles = (roleRows || []).map((r: any) => r.role as string);
         if (roles.includes("consultor")) {
           setRole("consultor");
@@ -109,10 +110,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           setRole(null);
         }
         setEmpresaUserId(null);
-        // limpar role órfã em background (não bloqueia)
-        if (roles.includes("empresa")) {
-          supabase.from("user_roles").delete().eq("user_id", userId).eq("role", "empresa").then(() => {});
-        }
         return;
       }
     } catch (e) {
