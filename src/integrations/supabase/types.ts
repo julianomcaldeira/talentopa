@@ -2459,6 +2459,10 @@ export type Database = {
         Returns: boolean
       }
       canal_convidar_consultor: { Args: { p_email: string }; Returns: string }
+      canal_visivel_para_usuario: {
+        Args: { _canal_id: string; _user_id: string }
+        Returns: boolean
+      }
       checar_schema: { Args: never; Returns: Json }
       concluir_projeto: { Args: { p_projeto_id: string }; Returns: Json }
       consultor_ajustar_proposta:
@@ -2685,6 +2689,10 @@ export type Database = {
       }
       is_canal_owner: {
         Args: { _canal_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_canal_owner_of_consultor: {
+        Args: { _consultor_user_id: string; _user_id: string }
         Returns: boolean
       }
       is_consultor_do_canal: {
