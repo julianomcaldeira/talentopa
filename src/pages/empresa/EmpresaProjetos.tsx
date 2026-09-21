@@ -56,6 +56,7 @@ const KANBAN_COLUMNS: { key: string; label: string; tone: string }[] = [
   { key: "em_selecao", label: "Em seleção", tone: "bg-warning" },
   { key: "em_andamento", label: "Em andamento", tone: "bg-info" },
   { key: "concluido", label: "Concluído", tone: "bg-success" },
+  { key: "encerrada", label: "Encerrada", tone: "bg-muted-foreground" },
   { key: "cancelado", label: "Cancelado", tone: "bg-destructive" },
 ];
 

@@ -2459,6 +2459,7 @@ export type Database = {
         Returns: boolean
       }
       canal_convidar_consultor: { Args: { p_email: string }; Returns: string }
+      checar_schema: { Args: never; Returns: Json }
       concluir_projeto: { Args: { p_projeto_id: string }; Returns: Json }
       consultor_ajustar_proposta:
         | {
@@ -2690,6 +2691,10 @@ export type Database = {
         Args: { _canal_id: string; _user_id: string }
         Returns: boolean
       }
+      is_empresa_gestor: {
+        Args: { _empresa_user_id: string; _user_id: string }
+        Returns: boolean
+      }
       is_empresa_rmo: {
         Args: { _empresa_user_id: string; _user_id: string }
         Returns: boolean
@@ -2772,6 +2777,18 @@ export type Database = {
       }
       notify_project_linked_consultants: {
         Args: { p_mensagem: string; p_projeto_id: string }
+        Returns: Json
+      }
+      parceiro_editar_indicacao: {
+        Args: {
+          p_indicacao_id: string
+          p_observacao: string
+          p_valor_proposto: number
+        }
+        Returns: Json
+      }
+      parceiro_remover_indicacao: {
+        Args: { p_indicacao_id: string }
         Returns: Json
       }
       registrar_mensagem_bloqueada_pre_aprovacao: {

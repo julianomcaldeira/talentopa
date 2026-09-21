@@ -123,7 +123,7 @@ const ConsultorDashboard = () => {
         }
       }
       // vínculo com canal + total de indicações ativas
-      const { data: canalId } = await (supabase as any).rpc("consultor_tem_vinculo_ativo", { p_consultor: user.id });
+      const { data: canalId } = await (async () => { const { data: { session } } = await supabase.auth.getSession(); if (!session) return { data: null }; return await (supabase as any).rpc("consultor_tem_vinculo_ativo", { p_consultor: user.id }); })();
       if (canalId) {
         const [canalRes, indRes] = await Promise.all([
           supabase.from("canais").select("id, nome").eq("id", canalId).maybeSingle(),
