@@ -2691,6 +2691,10 @@ export type Database = {
         Args: { _canal_id: string; _user_id: string }
         Returns: boolean
       }
+      is_empresa_gestor: {
+        Args: { _empresa_user_id: string; _user_id: string }
+        Returns: boolean
+      }
       is_empresa_rmo: {
         Args: { _empresa_user_id: string; _user_id: string }
         Returns: boolean
