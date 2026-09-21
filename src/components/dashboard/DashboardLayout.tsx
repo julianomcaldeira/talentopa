@@ -310,7 +310,7 @@ export const ConsultorLayout = () => {
   useEffect(() => {
     if (!user) return;
     (async () => {
-      const { data } = await (supabase as any).rpc("consultor_tem_vinculo_ativo", { p_consultor: user.id });
+      const { data } = await (async () => { const { data: { session } } = await supabase.auth.getSession(); if (!session) return { data: null }; return await (supabase as any).rpc("consultor_tem_vinculo_ativo", { p_consultor: user.id }); })();
       setTemVinculo(!!data);
     })();
   }, [user]);

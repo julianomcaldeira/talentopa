@@ -71,7 +71,7 @@ const AuthRedirect = () => {
   const { session, role, loading } = useAuth();
   const [timedOut, setTimedOut] = useState(false);
   useEffect(() => {
-    if (!loading || role) return;
+    if (loading || role) return;
     const t = setTimeout(() => setTimedOut(true), 6000);
     return () => clearTimeout(t);
   }, [loading, role]);
