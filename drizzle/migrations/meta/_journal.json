@@ -8,6 +8,13 @@
       "when": 1790000876837,
       "tag": "0000_fix_empresa_usuarios_policy_recursion",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790001263777,
+      "tag": "0001_fix_canais_profiles_rls_recursion",
+      "breakpoints": true
     }
   ]
 }
