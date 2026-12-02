@@ -100,9 +100,8 @@ Exemplos de software:
 
 TOTVS Protheus
 TOTVS RM
-SAP
-Oracle
-Fluig
+TOTVS Fluig
+TOTVS Datasul
 
 4. GESTÃO DE MÓDULOS
 

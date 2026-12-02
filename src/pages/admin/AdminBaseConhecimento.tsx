@@ -334,7 +334,7 @@ const AdminBaseConhecimento = () => {
               </div>
               <div className="space-y-2">
                 <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">ERP utilizado</Label>
-                <Input value={form.erp_utilizado} onChange={e => setForm({...form, erp_utilizado: e.target.value})} placeholder="Ex: SAP" />
+                <Input value={form.erp_utilizado} onChange={e => setForm({...form, erp_utilizado: e.target.value})} placeholder="Ex: TOTVS Protheus" />
               </div>
             </div>
 
@@ -379,7 +379,7 @@ const AdminBaseConhecimento = () => {
 
             <div className="space-y-2">
               <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tags (separar por vírgula)</Label>
-              <Input value={form.tags} onChange={e => setForm({...form, tags: e.target.value})} placeholder="SAP, Financeiro, Complexo" />
+              <Input value={form.tags} onChange={e => setForm({...form, tags: e.target.value})} placeholder="TOTVS, Financeiro, Complexo" />
             </div>
 
             <Button className="w-full" onClick={handleSave} disabled={!form.projeto_id}>

@@ -20,7 +20,7 @@ const demoAccounts = [
   },
   {
     label: "Consultor",
-    description: "João Silva — Especialista SAP, propostas enviadas, score de compatibilidade",
+    description: "João Silva — Especialista TOTVS, propostas enviadas, score de compatibilidade",
     email: "joao.silva@teste.com",
     password: "Teste123@",
     icon: UserCheck,
@@ -156,7 +156,7 @@ const Login = () => {
             Conecte-se aos melhores projetos ERP
           </h2>
           <p className="text-primary-foreground/80">
-            Acesse projetos de implementação TOTVS, SAP, Oracle e muito mais.
+            Acesse projetos de implementação TOTVS Protheus, RM, Fluig e muito mais.
           </p>
         </div>
       </div>

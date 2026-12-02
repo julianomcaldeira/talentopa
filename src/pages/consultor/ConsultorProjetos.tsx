@@ -702,7 +702,7 @@ const ConsultorProjetos = () => {
             </p>
             <div className="space-y-2">
               <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Nome da busca</Label>
-              <Input value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="Ex: SAP em São Paulo" autoFocus />
+              <Input value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="Ex: TOTVS em São Paulo" autoFocus />
             </div>
             <div className="bg-muted/40 rounded-lg p-3 text-xs space-y-1">
               <p className="font-semibold text-foreground mb-1">Filtros atuais:</p>

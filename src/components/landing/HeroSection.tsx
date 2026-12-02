@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import heroImage from "@/assets/hero-cinematic.jpg";
 
-const words = ["TOTVS", "SAP", "Oracle", "Protheus", "S/4HANA"];
+const words = ["TOTVS", "Protheus", "TOTVS RM", "Fluig", "Datasul"];
 
 const HeroSection = () => {
   const [wordIndex, setWordIndex] = useState(0);
@@ -137,7 +137,7 @@ const HeroSection = () => {
                   </span>
                 </div>
                 <p className="text-[13px] font-semibold text-foreground leading-tight">
-                  Senior SAP S/4HANA · 96% compatível
+                  Especialista TOTVS Protheus · 96% compatível
                 </p>
               </motion.div>
             </motion.div>

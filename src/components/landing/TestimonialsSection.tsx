@@ -17,7 +17,7 @@ const testimonials = [
   },
   {
     name: "Ana Beatriz",
-    role: "Consultora SAP Senior",
+    role: "Consultora TOTVS Sênior",
     avatar: avatarAna,
     content:
       "Desde que me cadastrei, recebi projetos alinhados com minha expertise. A plataforma é intuitiva e profissional.",

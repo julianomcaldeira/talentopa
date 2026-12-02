@@ -105,26 +105,25 @@ Deno.serve(async (req) => {
     const { data: modulos } = await admin.from("modulos").select("id, nome, software_id");
     const softwareMap = new Map((softwares || []).map(s => [s.nome, s.id]));
     
-    const sapId = softwareMap.get("SAP S/4HANA")!;
     const totvsPId = softwareMap.get("TOTVS Protheus")!;
     const fluigId = softwareMap.get("Fluig")!;
-    const oracleId = softwareMap.get("Oracle EBS")!;
     const rmId = softwareMap.get("TOTVS RM")!;
+    const datasulId = softwareMap.get("TOTVS Datasul")!;
 
     // Add habilidades for consultores
     if (consultorIds.length >= 8) {
       const habilidades = [
-        { user_id: consultorIds[0], software_id: sapId, nivel: "senior", valor_hora: 250 },
-        { user_id: consultorIds[0], software_id: sapId, nivel: "especialista", valor_hora: 300 },
+        { user_id: consultorIds[0], software_id: totvsPId, nivel: "senior", valor_hora: 250 },
+        { user_id: consultorIds[0], software_id: totvsPId, nivel: "especialista", valor_hora: 300 },
         { user_id: consultorIds[1], software_id: totvsPId, nivel: "especialista", valor_hora: 200 },
-        { user_id: consultorIds[2], software_id: sapId, nivel: "pleno", valor_hora: 180 },
-        { user_id: consultorIds[2], software_id: oracleId, nivel: "senior", valor_hora: 280 },
+        { user_id: consultorIds[2], software_id: datasulId, nivel: "pleno", valor_hora: 180 },
+        { user_id: consultorIds[2], software_id: rmId, nivel: "senior", valor_hora: 280 },
         { user_id: consultorIds[3], software_id: totvsPId, nivel: "senior", valor_hora: 220 },
         { user_id: consultorIds[3], software_id: fluigId, nivel: "pleno", valor_hora: 150 },
         { user_id: consultorIds[4], software_id: rmId, nivel: "especialista", valor_hora: 190 },
-        { user_id: consultorIds[5], software_id: sapId, nivel: "senior", valor_hora: 260 },
+        { user_id: consultorIds[5], software_id: datasulId, nivel: "senior", valor_hora: 260 },
         { user_id: consultorIds[5], software_id: totvsPId, nivel: "pleno", valor_hora: 170 },
-        { user_id: consultorIds[6], software_id: oracleId, nivel: "pleno", valor_hora: 200 },
+        { user_id: consultorIds[6], software_id: fluigId, nivel: "pleno", valor_hora: 200 },
         { user_id: consultorIds[7], software_id: totvsPId, nivel: "senior", valor_hora: 210 },
       ];
 
@@ -143,16 +142,16 @@ Deno.serve(async (req) => {
       const { data: existingProjects } = await admin.from("projetos").select("id");
       if (!existingProjects || existingProjects.length === 0) {
         const projectsData = [
-          { empresa_user_id: empresaIds[0], nome: "Implantação SAP FI/CO", descricao: "Implementação completa dos módulos Financeiro e Controladoria do SAP S/4HANA", software_id: sapId, status: "em_andamento", prazo_estimado: "2026-06-30", problema_atual: "Processos financeiros manuais em planilhas, sem integração entre áreas", objetivo: "Automatizar processos financeiros e de controladoria com SAP" },
+          { empresa_user_id: empresaIds[0], nome: "Implantação TOTVS Protheus - Financeiro", descricao: "Implementação completa dos módulos Financeiro e Controladoria do TOTVS Protheus", software_id: totvsPId, status: "em_andamento", prazo_estimado: "2026-06-30", problema_atual: "Processos financeiros manuais em planilhas, sem integração entre áreas", objetivo: "Automatizar processos financeiros e de controladoria com TOTVS Protheus" },
           { empresa_user_id: empresaIds[1], nome: "TOTVS Protheus - Módulo Fiscal", descricao: "Implantação do módulo fiscal do TOTVS Protheus para atender SPED e obrigações acessórias", software_id: totvsPId, status: "em_andamento", prazo_estimado: "2026-05-15", problema_atual: "Empresa multada pela Receita por erros nas obrigações acessórias", objetivo: "Compliance fiscal total com SPED, EFD e Reinf" },
-          { empresa_user_id: empresaIds[2], nome: "Migração Oracle EBS para S/4HANA", descricao: "Migração de sistema legado Oracle EBS para SAP S/4HANA", software_id: sapId, status: "publicado", prazo_estimado: "2026-09-30", problema_atual: "Oracle EBS sem suporte e sem atualizações", objetivo: "Migrar para SAP S/4HANA mantendo operações" },
+          { empresa_user_id: empresaIds[2], nome: "Migração sistema legado para TOTVS Protheus", descricao: "Migração de sistema legado para TOTVS Protheus nos módulos financeiro e fiscal", software_id: totvsPId, status: "publicado", prazo_estimado: "2026-09-30", problema_atual: "Sistema legado sem suporte e sem atualizações", objetivo: "Migrar para TOTVS Protheus mantendo as operações" },
           { empresa_user_id: empresaIds[3], nome: "Rollout TOTVS - Filiais", descricao: "Rollout do TOTVS Protheus para 5 novas filiais", software_id: totvsPId, status: "em_selecao", prazo_estimado: "2026-08-01", problema_atual: "Filiais operam com sistemas diferentes, sem consolidação", objetivo: "Unificar operações em todas as filiais com TOTVS" },
           { empresa_user_id: empresaIds[4], nome: "Fluig BPM - Automação", descricao: "Automação de processos de aprovação e workflows com Fluig", software_id: fluigId, status: "publicado", prazo_estimado: "2026-04-30", problema_atual: "Processos de aprovação feitos por e-mail sem rastreabilidade", objetivo: "Automatizar 15 processos de aprovação com Fluig" },
-          { empresa_user_id: empresaIds[0], nome: "SAP MM/SD - Logística", descricao: "Implementação dos módulos MM e SD do SAP para gestão logística", software_id: sapId, status: "concluido", prazo_estimado: "2026-02-28", problema_atual: "Gestão de estoque manual com perdas significativas", objetivo: "Implementar gestão integrada de materiais e vendas" },
+          { empresa_user_id: empresaIds[0], nome: "TOTVS Protheus - Compras, Vendas e Estoque", descricao: "Implementação dos módulos de compras, vendas e estoque do TOTVS Protheus para gestão logística", software_id: totvsPId, status: "concluido", prazo_estimado: "2026-02-28", problema_atual: "Gestão de estoque manual com perdas significativas", objetivo: "Implementar gestão integrada de materiais e vendas" },
           { empresa_user_id: empresaIds[1], nome: "TOTVS Protheus - RH/DP", descricao: "Implantação completa da folha de pagamento e ponto eletrônico", software_id: totvsPId, status: "concluido", prazo_estimado: "2026-01-31", problema_atual: "Folha processada em sistema legado sem suporte", objetivo: "Modernizar gestão de RH e DP" },
           { empresa_user_id: empresaIds[3], nome: "TOTVS RM - Financeiro", descricao: "Implantação do módulo financeiro do TOTVS RM", software_id: rmId, status: "em_andamento", prazo_estimado: "2026-07-15", problema_atual: "Controle financeiro em planilhas Excel", objetivo: "Automatizar contas a pagar e receber" },
-          { empresa_user_id: empresaIds[2], nome: "SAP HCM - Recursos Humanos", descricao: "Implementação do SAP HCM para gestão de pessoas", software_id: sapId, status: "rascunho", prazo_estimado: "2026-10-30", problema_atual: "RH usa sistema apartado sem integração com financeiro", objetivo: "Integrar RH ao ecossistema SAP" },
-          { empresa_user_id: empresaIds[4], nome: "Oracle Financials", descricao: "Implantação Oracle Financials para holding", software_id: oracleId, status: "cancelado", prazo_estimado: "2026-03-01", problema_atual: "Projeto cancelado por mudança de estratégia", objetivo: "Implantação cancelada - migrado para SAP" },
+          { empresa_user_id: empresaIds[2], nome: "TOTVS RM - Recursos Humanos", descricao: "Implementação do TOTVS RM para gestão de pessoas e folha de pagamento", software_id: rmId, status: "rascunho", prazo_estimado: "2026-10-30", problema_atual: "RH usa sistema apartado sem integração com financeiro", objetivo: "Integrar RH ao ecossistema TOTVS" },
+          { empresa_user_id: empresaIds[4], nome: "TOTVS Datasul - Manufatura", descricao: "Implantação TOTVS Datasul para manufatura e custos de uma holding", software_id: datasulId, status: "cancelado", prazo_estimado: "2026-03-01", problema_atual: "Projeto cancelado por mudança de estratégia", objetivo: "Implantação cancelada - migrado para TOTVS Protheus" },
         ];
 
         const { data: inserted, error: insertErr } = await admin.from("projetos").insert(projectsData).select("id, nome, status, empresa_user_id");
@@ -288,7 +287,7 @@ Deno.serve(async (req) => {
             aprendizados.push({
               projeto_id: proj.id,
               tipo_projeto: "implantacao",
-              erp_utilizado: sw?.nome || "SAP",
+              erp_utilizado: sw?.nome || "TOTVS Protheus",
               modulos_implementados: ["Financeiro", "Controladoria"],
               horas_estimadas: 150,
               horas_reais: 155,

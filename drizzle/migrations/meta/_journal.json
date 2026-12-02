@@ -15,6 +15,27 @@
       "when": 1790001263777,
       "tag": "0001_fix_canais_profiles_rls_recursion",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796174456255,
+      "tag": "0002_catalogo_totvs_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796174557034,
+      "tag": "0003_converter_sap_oracle_para_totvs",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796174650442,
+      "tag": "0004_limpar_marcas_concorrentes_dos_registros",
+      "breakpoints": true
     }
   ]
 }
